@@ -13,10 +13,12 @@ sway-dotfiles/
 ├── sway/
 │   └── config                  # Sway 視窗管理、快捷鍵、觸控板手勢、紫框與間距
 ├── waybar/
-│   ├── config                  # Waybar 模組設定 (工作區、時鐘、CPU/RAM、藍牙、電量)
+│   ├── config                  # Waybar 模組設定 (工作區、時鐘、CPU/RAM、Wi-Fi、藍牙、電量)
 │   ├── style.css               # Waybar 深紫配色樣式
 │   └── scripts/
-│       └── charge-high.sh      # 充電高於 90% 提示腳本
+│       ├── bt-tui.py           # 輕量賽博紫藍牙管理 TUI (bluetoothctl)
+│       ├── charge-high.sh      # 充電高於 90% 提示腳本
+│       └── panel-toggle.sh     # 浮動 Wi-Fi / 藍牙面板與開關切換腳本
 └── README.md
 ```
 
@@ -40,15 +42,20 @@ sway-dotfiles/
   - 筆電觸控板手勢左右滑動切換工作區、自然捲動、點擊即點按 (`tap enabled`)
   - 闔上筆電上蓋自動執行 `swaylock -f -c 191522` 鎖屏
   - `$mod + Shift + s` 區域截圖並複製到剪貼簿（`slurp | grim -g - - | wl-copy`）
+  - `$mod + n` 開啟／關閉置中浮動 Kitty Wi-Fi 選單 (`nmtui`)
+  - `$mod + Shift + b` 開啟／關閉置中浮動 Kitty 藍牙管理 (`bt-tui.py`)
   - 桌布路徑：`~/Pictures/Wallpaper/lain.jpg`
 
 ### Waybar (`waybar/`)
 - 頂部狀態列（高度 `30px`），深紫底 `#191522`、淺紫字 `#b9a8ce`、焦點工作區 `#39294d` / `#e4c5ff`
-- 顯示 `sway/workspaces`、`sway/mode`、`clock`、`cpu`、`memory`、`bluetooth`、`battery`
+- 顯示 `sway/workspaces`、`sway/mode`、`clock`、`cpu`、`memory`、`network`、`bluetooth`、`battery`
+- **Wi-Fi (`network`)**：追蹤 `wl*` 無線網卡；左鍵開啟／關閉浮動 `nmtui`、右鍵切換 Wi-Fi 開關
+- **藍牙 (`bluetooth`)**：顯示已連線裝置與電量；左鍵開啟／關閉浮動 `bt-tui.py`（支援連線、斷線、配對、掃描、信任、移除、電源切換）、右鍵切換藍牙電源
 
 ## 相依套件參考
 
 - `sway`、`waybar`、`swaylock`、`kitty`
+- 網路與藍牙：`network-manager`（`nmcli` / `nmtui`）、`bluez`（`bluetoothctl`）、`python3`
 - 截圖與剪貼簿：`slurp`、`grim`、`wl-clipboard`
 - 程式啟動器：`wmenu`（`dmenu_path | wmenu`）或 `wofi`
 - 字體：`Maple Mono NF TC`
@@ -63,8 +70,8 @@ cp kitty/kitty.conf ~/.config/kitty/kitty.conf
 cp sway/config ~/.config/sway/config
 cp waybar/config ~/.config/waybar/config
 cp waybar/style.css ~/.config/waybar/style.css
-cp waybar/scripts/charge-high.sh ~/.config/waybar/scripts/charge-high.sh
-chmod +x ~/.config/waybar/scripts/charge-high.sh
+cp waybar/scripts/* ~/.config/waybar/scripts/
+chmod +x ~/.config/waybar/scripts/*
 cp bash/.bashrc ~/.bashrc
 ```
 

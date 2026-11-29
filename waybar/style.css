@@ -18,10 +18,15 @@ window#waybar {
   color: #e4c5ff;
 }
 
-#clock, #battery, #bluetooth, #custom-charge-high {
+#clock, #network, #battery, #bluetooth, #custom-charge-high {
   padding: 0 8px;
 }
 
+#network.wifi { color: #b9a8ce; }
+#network.disconnected, #network.disabled { color: #6c5d8a; }
+
 #battery.warning:not(.charging)  { color: #f6c177; }
 #battery.critical:not(.charging) { color: #ff758f; }
+#bluetooth.connected { color: #64dfdf; }
 #bluetooth.on, #custom-charge-high { color: #f6c177; }
+#bluetooth.off, #bluetooth.disabled { color: #6c5d8a; }

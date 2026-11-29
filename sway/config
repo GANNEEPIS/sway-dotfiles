@@ -245,3 +245,13 @@ client.focused          #c77dff   #191522   #ede4ff   #e0aaff   #c77dff
 client.focused_inactive #39294d   #191522   #b9a8ce   #39294d   #39294d
 client.unfocused        #251e38   #171224   #6c5d8a   #251e38   #251e38
 client.urgent           #ff5c8a   #191522   #f6f0ff   #ff5c8a   #ff5c8a
+
+### Quick TUI panels (Wi-Fi & Bluetooth)
+bindsym $mod+n exec ~/.config/waybar/scripts/panel-toggle.sh wifi
+bindsym $mod+Shift+b exec ~/.config/waybar/scripts/panel-toggle.sh bt
+
+for_window [app_id="floating-wifi"] floating enable, resize set 680 460, move position center
+for_window [app_id="floating-bt"] floating enable, resize set 640 440, move position center
+
+#自動啟動fcitx5
+exec fcitx5 -d
