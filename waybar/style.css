@@ -1,0 +1,27 @@
+* {
+  font-family: sans-serif;
+  font-size: 13px;
+}
+
+window#waybar {
+  background-color: #191522;
+  color: #b9a8ce;
+}
+
+#workspaces button {
+  padding: 0 9px;
+  color: #b9a8ce;
+}
+
+#workspaces button.focused {
+  background-color: #39294d;
+  color: #e4c5ff;
+}
+
+#clock, #battery, #bluetooth, #custom-charge-high {
+  padding: 0 8px;
+}
+
+#battery.warning:not(.charging)  { color: #f6c177; }
+#battery.critical:not(.charging) { color: #ff758f; }
+#bluetooth.on, #custom-charge-high { color: #f6c177; }
