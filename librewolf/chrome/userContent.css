@@ -1,0 +1,77 @@
+/* ============================================================================
+ * LibreWolf Cyber-Purple Terminal & Frosted Glass - Internal Pages
+ * Applies to about:home, about:newtab, about:privatebrowsing, about:config, etc.
+ * ============================================================================ */
+
+@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing"), url("about:blank") {
+  :root {
+    color-scheme: dark !important;
+    --newtab-background-color: #120e1c !important;
+    --newtab-background-color-secondary: rgba(28, 21, 46, 0.65) !important;
+    --newtab-text-primary-color: #ede4ff !important;
+    --newtab-text-secondary-color: #a899c9 !important;
+    --newtab-primary-action-background: #c77dff !important;
+    --newtab-primary-action-background-hover: #e0aaff !important;
+    --newtab-element-hover-color: rgba(199, 125, 255, 0.16) !important;
+    --newtab-border-color: rgba(199, 125, 255, 0.24) !important;
+  }
+
+  html,
+  body {
+    background-color: #120e1c !important;
+    background-image:
+      radial-gradient(ellipse 60% 50% at 20% 20%, rgba(199, 125, 255, 0.18), transparent 65%),
+      radial-gradient(ellipse 50% 50% at 80% 75%, rgba(100, 223, 223, 0.10), transparent 65%),
+      linear-gradient(rgba(199, 125, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(199, 125, 255, 0.04) 1px, transparent 1px) !important;
+    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px !important;
+    color: #ede4ff !important;
+    font-family: "Maple Mono NF TC", "Noto Sans Mono CJK TC", monospace !important;
+  }
+
+  /* Frosted Glass Search Box & Shortcut Tiles */
+  .search-wrapper .search-handoff-button,
+  .search-inner-wrapper input,
+  .top-site-outer .tile,
+  .card-outer,
+  .ds-card,
+  .info {
+    background: rgba(24, 18, 40, 0.62) !important;
+    backdrop-filter: blur(18px) saturate(165%) !important;
+    border: 1px solid rgba(199, 125, 255, 0.26) !important;
+    border-radius: 6px !important;
+    box-shadow:
+      0 8px 24px rgba(8, 5, 16, 0.45),
+      inset 0 1px 0 rgba(224, 170, 255, 0.12) !important;
+  }
+
+  .search-wrapper .search-handoff-button:hover,
+  .top-site-outer:hover .tile,
+  .card-outer:hover {
+    border-color: rgba(224, 170, 255, 0.62) !important;
+    box-shadow: 0 0 18px rgba(199, 125, 255, 0.22) !important;
+  }
+
+  .top-site-outer .title,
+  .section-title,
+  .fake-textbox {
+    color: #ede4ff !important;
+    font-family: "Maple Mono NF TC", "Noto Sans Mono CJK TC", monospace !important;
+  }
+}
+
+@-moz-document url-prefix("about:config"), url-prefix("about:preferences"), url-prefix("about:addons") {
+  :root {
+    color-scheme: dark !important;
+    --in-content-page-background: #171224 !important;
+    --in-content-page-color: #ede4ff !important;
+    --in-content-box-background: rgba(35, 27, 53, 0.72) !important;
+    --in-content-box-border-color: rgba(199, 125, 255, 0.28) !important;
+    --in-content-primary-button-background: #c77dff !important;
+    --in-content-primary-button-background-hover: #e0aaff !important;
+    --in-content-primary-button-text-color: #171224 !important;
+    --in-content-accent-color: #c77dff !important;
+    --in-content-link-color: #64dfdf !important;
+    font-family: "Maple Mono NF TC", "Noto Sans Mono CJK TC", monospace !important;
+  }
+}

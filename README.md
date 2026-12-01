@@ -1,6 +1,6 @@
 # sway-dotfiles
 
-Ubuntu 24.04 (Wayland) 下的 **Sway + Kitty + Waybar + Bash** 個人桌面設定備份，整體採用**霧面深紫 × 高對比賽博紫（Matte Cyber-Purple）**配色。
+Ubuntu 24.04 (Wayland) 下的 **Sway + Kitty + Waybar + Bash + LibreWolf** 個人桌面設定備份，整體採用**霧面深紫 × 高對比賽博紫（Matte Cyber-Purple）**配色。
 
 ## 目錄結構
 
@@ -10,6 +10,11 @@ sway-dotfiles/
 │   └── .bashrc                 # Bash 設定與賽博紫提示字元 (__cyber_prompt)
 ├── kitty/
 │   └── kitty.conf              # Kitty 終端機外觀、Maple Mono NF TC 字體與紫色主題
+├── librewolf/
+│   ├── user.js                 # LibreWolf 偏好設定 (開啟 CSS、左側垂直分頁、緊湊暗色)
+│   └── chrome/
+│       ├── userChrome.css      # 終端機賽博紫毛玻璃介面與左側垂直分頁樣式
+│       └── userContent.css     # about:home / about:newtab / about:* 內部頁面樣式
 ├── sway/
 │   └── config                  # Sway 視窗管理、快捷鍵、觸控板手勢、紫框與間距
 ├── waybar/
@@ -52,6 +57,12 @@ sway-dotfiles/
 - **Wi-Fi (`network`)**：追蹤 `wl*` 無線網卡；左鍵開啟／關閉浮動 `nmtui`、右鍵切換 Wi-Fi 開關
 - **藍牙 (`bluetooth`)**：顯示已連線裝置與電量；左鍵開啟／關閉浮動 `bt-tui.py`（支援連線、斷線、配對、掃描、信任、移除、電源切換）、右鍵切換藍牙電源
 
+### LibreWolf (`librewolf/`)
+- **終端機設計與字體**：全域 UI、網址列、選單與分頁採用 `Maple Mono NF TC` 等寬字體與銳利圓角，網址列加上 `❯` 終端提示符
+- **賽博紫毛玻璃**：沿用 Kitty / Waybar 同款色票（`#120e1c` / `#171224` / `#c77dff` / `#64dfdf` / `#ff5c8a`），工具列、網址列下拉清單、搜尋列與內部頁面卡片使用 `backdrop-filter: blur(...)` 毛玻璃效果
+- **網站標籤置左**：透過 `sidebar.revamp` 與 `sidebar.verticalTabs` 開啟原生左側垂直分頁，選中分頁帶有左側霓虹紫發光指示條
+- **內部頁面同步**：`userContent.css` 套用至 `about:home`、`about:newtab`、`about:privatebrowsing`、`about:config`、`about:preferences`、`about:addons`
+
 ## 相依套件參考
 
 - `sway`、`waybar`、`swaylock`、`kitty`
@@ -73,6 +84,14 @@ cp waybar/style.css ~/.config/waybar/style.css
 cp waybar/scripts/* ~/.config/waybar/scripts/
 chmod +x ~/.config/waybar/scripts/*
 cp bash/.bashrc ~/.bashrc
+
+# 還原 LibreWolf 設定到目前的 *.default-release profile（需重啟 LibreWolf）
+LW_PROFILE=$(find ~/.config/librewolf/librewolf ~/.librewolf -maxdepth 1 -type d -name '*.default-release' 2>/dev/null | head -n 1)
+if [ -n "$LW_PROFILE" ]; then
+  mkdir -p "$LW_PROFILE/chrome"
+  cp librewolf/user.js "$LW_PROFILE/user.js"
+  cp librewolf/chrome/* "$LW_PROFILE/chrome/"
+fi
 ```
 
 ### 即時重新載入

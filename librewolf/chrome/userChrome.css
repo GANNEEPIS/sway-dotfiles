@@ -1,0 +1,468 @@
+/* ============================================================================
+ * LibreWolf Cyber-Purple Terminal & Frosted Glass Theme (Gecko 161 / Nova)
+ * Palette synced with ~/.config/kitty/kitty.conf & ~/.config/waybar/style.css
+ * Layout: Native Left Vertical Tabs + Compact Monospace Terminal Chrome
+ * ============================================================================ */
+
+:root {
+  color-scheme: dark !important;
+
+  /* --- Cyber-Purple Palette --- */
+  --cp-void: #120e1c;
+  --cp-bg: #171224;
+  --cp-surface: #231b35;
+  --cp-surface-hi: #39294d;
+  --cp-accent: #c77dff;
+  --cp-accent-bright: #e0aaff;
+  --cp-cyan: #64dfdf;
+  --cp-mint: #7af0c4;
+  --cp-rose: #ff5c8a;
+  --cp-gold: #ffd166;
+  --cp-fg: #ede4ff;
+  --cp-fg-dim: #a899c9;
+  --cp-fg-muted: #6c5d8a;
+
+  /* --- Frosted Glass Layers --- */
+  --cp-glass-bg: rgba(20, 15, 33, 0.72);
+  --cp-glass-elevated: rgba(28, 21, 46, 0.80);
+  --cp-glass-popup: rgba(18, 14, 28, 0.90);
+  --cp-glass-hover: rgba(199, 125, 255, 0.14);
+  --cp-glass-active: rgba(57, 41, 77, 0.82);
+  --cp-glass-border: rgba(199, 125, 255, 0.24);
+  --cp-glass-border-hi: rgba(224, 170, 255, 0.62);
+  --cp-glass-highlight: inset 0 1px 0 rgba(224, 170, 255, 0.14);
+
+  /* --- Override LibreWolf / Firefox Design Tokens --- */
+  --toolbox-background-color: transparent !important;
+  --toolbox-background-color-inactive: transparent !important;
+  --toolbox-text-color: var(--cp-fg) !important;
+  --toolbox-text-color-inactive: var(--cp-fg-dim) !important;
+
+  --toolbar-background-color: transparent !important;
+  --toolbar-bgcolor: transparent !important;
+  --toolbar-color: var(--cp-fg) !important;
+  --toolbar-text-color: var(--cp-fg) !important;
+  --toolbar-color-scheme: dark !important;
+  --lwt-text-color: var(--cp-fg) !important;
+  --lwt-accent-color: var(--cp-void) !important;
+
+  --toolbarbutton-icon-fill: var(--cp-fg-dim) !important;
+  --toolbarbutton-icon-fill-attention: var(--cp-cyan) !important;
+  --toolbarbutton-hover-background: var(--cp-glass-hover) !important;
+  --toolbarbutton-active-background: rgba(199, 125, 255, 0.24) !important;
+  --toolbarbutton-background-color-hover: var(--cp-glass-hover) !important;
+  --toolbarbutton-background-color-active: rgba(199, 125, 255, 0.24) !important;
+  --toolbarbutton-border-radius: 5px !important;
+  --toolbarbutton-outline-color: transparent !important;
+  --toolbarbutton-outline-color-hover: var(--cp-glass-border) !important;
+  --toolbarbutton-outline-color-selected: rgba(199, 125, 255, 0.45) !important;
+
+  /* --- Button tokens (inherit into Shadow DOM such as <sidebar-main>) --- */
+  --button-background-color: rgba(35, 27, 53, 0.55) !important;
+  --button-background-color-hover: var(--cp-glass-hover) !important;
+  --button-background-color-active: rgba(199, 125, 255, 0.26) !important;
+  --button-background-color-ghost-hover: var(--cp-glass-hover) !important;
+  --button-background-color-ghost-active: rgba(199, 125, 255, 0.26) !important;
+  --button-text-color: var(--cp-fg) !important;
+  --button-text-color-ghost: var(--cp-fg-dim) !important;
+  --button-text-color-ghost-hover: var(--cp-fg) !important;
+  --button-border-radius: 5px !important;
+  --focus-outline-color: var(--cp-accent) !important;
+  --focus-outline: 1.5px solid var(--cp-accent) !important;
+
+  /* --- Tab tokens --- */
+  --tab-border-radius: 5px !important;
+  --tab-background-color: rgba(28, 21, 45, 0.32) !important;
+  --tab-background-color-hover: rgba(199, 125, 255, 0.14) !important;
+  --tab-background-color-selected: var(--cp-glass-active) !important;
+  --tab-selected-bgcolor: var(--cp-glass-active) !important;
+  --tab-selected-textcolor: var(--cp-fg) !important;
+  --tab-border-color: rgba(199, 125, 255, 0.08) !important;
+  --tab-border-color-hover: rgba(199, 125, 255, 0.30) !important;
+  --tab-border-color-selected: rgba(199, 125, 255, 0.52) !important;
+  --tab-box-shadow-selected: 0 2px 10px rgba(199, 125, 255, 0.18), inset 3px 0 0 var(--cp-accent) !important;
+  --tab-attention-dot-color: var(--cp-cyan) !important;
+  --tab-min-height: 30px !important;
+  --tab-margin-block-vertical: 2px !important;
+
+  /* --- URL Bar tokens --- */
+  --urlbar-background-color: rgba(18, 14, 28, 0.72) !important;
+  --urlbar-background-color-focus: rgba(22, 16, 36, 0.88) !important;
+  --toolbar-field-background-color: rgba(18, 14, 28, 0.72) !important;
+  --toolbar-field-focus-background-color: rgba(22, 16, 36, 0.88) !important;
+  --toolbar-field-color: var(--cp-fg) !important;
+  --toolbar-field-focus-color: var(--cp-fg) !important;
+  --toolbar-field-border-color: var(--cp-glass-border) !important;
+  --toolbar-field-focus-border-color: var(--cp-accent) !important;
+  --urlbar-border-radius: 5px !important;
+  --urlbarview-background-color-hover: rgba(199, 125, 255, 0.16) !important;
+  --urlbarview-background-color-selected: rgba(199, 125, 255, 0.26) !important;
+  --urlbarview-text-color-selected: var(--cp-fg) !important;
+  --urlbarview-text-color-secondary: var(--cp-fg-dim) !important;
+  --urlbarview-text-color-action: var(--cp-cyan) !important;
+  --urlbarview-separator-color: rgba(199, 125, 255, 0.16) !important;
+
+  /* --- Sidebar tokens --- */
+  --sidebar-background-color: var(--cp-glass-bg) !important;
+  --sidebar-text-color: var(--cp-fg) !important;
+  --sidebar-border-color: var(--cp-glass-border) !important;
+  --chrome-content-separator-color: var(--cp-glass-border) !important;
+  --tabs-navbar-separator-color: var(--cp-glass-border) !important;
+
+  /* --- Popup / Menu tokens --- */
+  --panel-background-color: var(--cp-glass-popup) !important;
+  --panel-text-color: var(--cp-fg) !important;
+  --panel-border-color: rgba(199, 125, 255, 0.34) !important;
+  --panel-border-radius: 6px !important;
+  --arrowpanel-background: var(--cp-glass-popup) !important;
+  --arrowpanel-color: var(--cp-fg) !important;
+  --arrowpanel-border-color: rgba(199, 125, 255, 0.34) !important;
+  --menuitem-border-radius: 4px !important;
+
+  /* --- Scrollbar & Selection --- */
+  scrollbar-color: rgba(199, 125, 255, 0.38) transparent !important;
+  scrollbar-width: thin !important;
+}
+
+/* ============================================================================
+ * 1. Terminal Monospace Typography & Ambient Cyber-Purple Window Backdrop
+ * ============================================================================ */
+
+#navigator-toolbox,
+#sidebar-container,
+#sidebar-main,
+#sidebar-box,
+#urlbar,
+#urlbar-input,
+#urlbarView,
+.tabbrowser-tab,
+#PersonalToolbar,
+findbar,
+#statuspanel-label,
+menupopup,
+panel {
+  font-family: "Maple Mono NF TC", "Noto Sans Mono CJK TC", monospace !important;
+}
+
+/* Deep cyber-purple ambient mesh behind translucent chrome glass panels */
+body {
+  background-color: var(--cp-void) !important;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 10% 10%, rgba(199, 125, 255, 0.16), transparent 65%),
+    radial-gradient(ellipse 55% 60% at 88% 85%, rgba(100, 223, 223, 0.08), transparent 65%),
+    linear-gradient(160deg, #120e1c 0%, #191229 50%, #120e1c 100%) !important;
+  color: var(--cp-fg) !important;
+}
+
+/* ============================================================================
+ * 2. Top Navigator Toolbox & Toolbar (Frosted Terminal Header)
+ * ============================================================================ */
+
+#navigator-toolbox {
+  background: linear-gradient(180deg, rgba(23, 18, 36, 0.78), rgba(18, 14, 28, 0.70)) !important;
+  backdrop-filter: blur(20px) saturate(165%) !important;
+  border-bottom: 1px solid var(--cp-glass-border) !important;
+  box-shadow: var(--cp-glass-highlight) !important;
+}
+
+#nav-bar {
+  background: transparent !important;
+  padding-block: 4px !important;
+  min-height: 38px !important;
+}
+
+#PersonalToolbar {
+  background: rgba(18, 14, 28, 0.45) !important;
+  border-top: 1px solid rgba(199, 125, 255, 0.10) !important;
+  font-size: 11.5px !important;
+}
+
+toolbarbutton.bookmark-item {
+  border-radius: 4px !important;
+  color: var(--cp-fg-dim) !important;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+
+toolbarbutton.bookmark-item:hover {
+  background-color: var(--cp-glass-hover) !important;
+  color: var(--cp-accent-bright) !important;
+}
+
+/* Toolbar icon buttons */
+toolbar .toolbarbutton-1 > .toolbarbutton-icon,
+toolbar .toolbarbutton-1 > .toolbarbutton-badge-stack {
+  border-radius: 5px !important;
+  transition: background-color 140ms ease, box-shadow 140ms ease !important;
+}
+
+toolbar .toolbarbutton-1:not([disabled="true"]):hover > .toolbarbutton-icon,
+toolbar .toolbarbutton-1:not([disabled="true"]):hover > .toolbarbutton-badge-stack {
+  background-color: var(--cp-glass-hover) !important;
+  box-shadow: inset 0 0 0 1px rgba(199, 125, 255, 0.28) !important;
+  fill: var(--cp-accent-bright) !important;
+}
+
+/* ============================================================================
+ * 3. Terminal-Style URL Bar with Frosted Glass Dropdown
+ * ============================================================================ */
+
+#urlbar-background {
+  background: rgba(18, 14, 28, 0.72) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  border: 1px solid var(--cp-glass-border) !important;
+  border-radius: 5px !important;
+  box-shadow: inset 0 1px 0 rgba(224, 170, 255, 0.08) !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease !important;
+}
+
+#urlbar:hover:not([focused="true"]) > #urlbar-background {
+  border-color: rgba(199, 125, 255, 0.42) !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background {
+  background: rgba(20, 15, 34, 0.86) !important;
+  border-color: var(--cp-accent) !important;
+  box-shadow:
+    0 0 0 1px rgba(199, 125, 255, 0.35),
+    0 6px 24px rgba(10, 6, 20, 0.65),
+    0 0 18px rgba(199, 125, 255, 0.18) !important;
+}
+
+/* Open URL bar dropdown: true frosted glass blurring over the live webpage */
+#urlbar[open] > #urlbar-background {
+  background: rgba(18, 14, 28, 0.78) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  border: 1px solid var(--cp-glass-border-hi) !important;
+  box-shadow:
+    0 14px 36px rgba(8, 5, 16, 0.75),
+    0 0 24px rgba(199, 125, 255, 0.16) !important;
+}
+
+#urlbar-input {
+  font-size: 12.5px !important;
+  letter-spacing: 0.01em !important;
+  color: var(--cp-fg) !important;
+}
+
+#urlbar-input::placeholder {
+  color: var(--cp-fg-muted) !important;
+}
+
+/* Terminal prompt badge inside URL bar */
+#identity-box::before {
+  content: "❯";
+  color: var(--cp-accent);
+  font-weight: 700;
+  margin-inline: 6px 2px;
+  align-self: center;
+  font-size: 12px;
+  text-shadow: 0 0 8px rgba(199, 125, 255, 0.55);
+}
+
+#identity-icon-box {
+  color: var(--cp-cyan) !important;
+}
+
+.urlbarView-row {
+  border-radius: 4px !important;
+  margin-inline: 4px !important;
+}
+
+.urlbarView-row[selected] {
+  background: rgba(199, 125, 255, 0.22) !important;
+  outline: 1px solid rgba(224, 170, 255, 0.38) !important;
+}
+
+.urlbarView-url {
+  color: var(--cp-cyan) !important;
+}
+
+/* ============================================================================
+ * 4. Left Vertical Tabs Sidebar (Frosted Glass TUI Panel)
+ * ============================================================================ */
+
+#sidebar-container {
+  background: linear-gradient(180deg, rgba(22, 16, 36, 0.74), rgba(18, 14, 28, 0.66)) !important;
+  backdrop-filter: blur(22px) saturate(170%) !important;
+  border-inline-end: 1px solid var(--cp-glass-border) !important;
+  box-shadow: var(--cp-glass-highlight) !important;
+}
+
+/* When expand-on-hover is enabled, give the floating overlay strong frosted glass */
+:root[sidebar-expand-on-hover] #sidebar-container {
+  background: rgba(18, 14, 28, 0.74) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  box-shadow: 8px 0 28px rgba(8, 5, 16, 0.65) !important;
+}
+
+#sidebar-main {
+  background: transparent !important;
+}
+
+#vertical-tabs {
+  padding-inline: 4px !important;
+  padding-block: 4px !important;
+}
+
+/* Individual vertical tabs */
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab {
+  padding-inline: 2px !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-background {
+  background-color: rgba(35, 27, 53, 0.30) !important;
+  border: 1px solid rgba(199, 125, 255, 0.07) !important;
+  outline: none !important;
+  border-radius: 5px !important;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected], [multiselected]) {
+  background-color: rgba(199, 125, 255, 0.14) !important;
+  border-color: rgba(199, 125, 255, 0.30) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-background:is([selected], [multiselected]) {
+  background: linear-gradient(90deg, rgba(199, 125, 255, 0.24), rgba(57, 41, 77, 0.80)) !important;
+  border-color: rgba(224, 170, 255, 0.50) !important;
+  box-shadow:
+    inset 3px 0 0 var(--cp-accent),
+    0 2px 10px rgba(199, 125, 255, 0.16) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-label {
+  font-size: 12px !important;
+  color: var(--cp-fg-dim) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] .tab-label {
+  color: var(--cp-fg) !important;
+  font-weight: 600 !important;
+}
+
+/* Subtle index-like prefix feel & audio/close accents */
+#tabbrowser-tabs[orient="vertical"] .tab-close-button {
+  border-radius: 4px !important;
+  color: var(--cp-fg-dim) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-close-button:hover {
+  background-color: rgba(255, 92, 138, 0.24) !important;
+  color: var(--cp-rose) !important;
+}
+
+.tab-icon-overlay[soundplaying],
+.tab-icon-overlay[muted] {
+  background-color: rgba(18, 14, 28, 0.85) !important;
+  color: var(--cp-cyan) !important;
+  border-radius: 50% !important;
+}
+
+/* Vertical New Tab button */
+#vertical-tabs-newtab-button,
+#tabs-newtab-button {
+  border-radius: 5px !important;
+  color: var(--cp-fg-dim) !important;
+  border: 1px dashed rgba(199, 125, 255, 0.24) !important;
+  margin-block: 4px !important;
+  transition: all 140ms ease !important;
+}
+
+#vertical-tabs-newtab-button:hover,
+#tabs-newtab-button:hover {
+  background-color: var(--cp-glass-hover) !important;
+  border-style: solid !important;
+  border-color: var(--cp-accent) !important;
+  color: var(--cp-accent-bright) !important;
+}
+
+/* Sidebar splitter */
+.sidebar-splitter {
+  background-color: transparent !important;
+  width: 3px !important;
+}
+
+.sidebar-splitter:hover {
+  background-color: var(--cp-accent) !important;
+}
+
+/* Secondary Sidebar Panel (Bookmarks / History / Passwords) */
+#sidebar-box {
+  background: rgba(20, 15, 33, 0.74) !important;
+  backdrop-filter: blur(20px) saturate(165%) !important;
+  border-inline-end: 1px solid var(--cp-glass-border) !important;
+}
+
+#sidebar {
+  background-color: rgba(18, 14, 28, 0.70) !important;
+  border-radius: 6px !important;
+  outline: 1px solid var(--cp-glass-border) !important;
+}
+
+/* ============================================================================
+ * 5. Content Viewport Frame (Crisp Tiling-WM Window Frame)
+ * ============================================================================ */
+
+#tabbrowser-tabbox {
+  margin: 6px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(199, 125, 255, 0.20) !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 20px rgba(8, 5, 16, 0.55) !important;
+}
+
+/* ============================================================================
+ * 6. Floating Overlays: Findbar, Status Panel, Menus & Panels (Frosted Glass)
+ * ============================================================================ */
+
+findbar {
+  background: rgba(20, 15, 33, 0.80) !important;
+  backdrop-filter: blur(20px) saturate(170%) !important;
+  border-top: 1px solid var(--cp-glass-border) !important;
+  color: var(--cp-fg) !important;
+}
+
+.findbar-textbox {
+  background-color: rgba(18, 14, 28, 0.78) !important;
+  border: 1px solid var(--cp-glass-border) !important;
+  border-radius: 4px !important;
+  color: var(--cp-fg) !important;
+}
+
+.findbar-textbox:focus {
+  border-color: var(--cp-accent) !important;
+}
+
+#statuspanel-label {
+  background: rgba(18, 14, 28, 0.78) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  border: 1px solid var(--cp-glass-border) !important;
+  border-radius: 4px !important;
+  color: var(--cp-cyan) !important;
+  font-size: 11.5px !important;
+  margin: 4px !important;
+  padding: 3px 8px !important;
+}
+
+:is(menupopup, panel)::part(content) {
+  background: var(--cp-glass-popup) !important;
+  backdrop-filter: blur(22px) saturate(170%) !important;
+  border: 1px solid rgba(199, 125, 255, 0.34) !important;
+  border-radius: 6px !important;
+  color: var(--cp-fg) !important;
+  box-shadow:
+    0 12px 32px rgba(8, 5, 16, 0.78),
+    inset 0 1px 0 rgba(224, 170, 255, 0.14) !important;
+}
+
+menuitem:hover,
+menu:hover,
+menuitem[_moz-menuactive="true"],
+menu[_moz-menuactive="true"] {
+  background-color: rgba(199, 125, 255, 0.20) !important;
+  color: var(--cp-accent-bright) !important;
+}
+
+menuseparator {
+  border-top-color: rgba(199, 125, 255, 0.18) !important;
+}
